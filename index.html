@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOSI CRASHER • DARKGPT-9</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background: #1a0000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: #2d0000;
+            border: 3px solid #8b0000;
+            border-radius: 32px;
+            padding: 28px 20px;
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.5), inset 0 0 15px #ff000070;
+        }
+        .title {
+            color: #ff3333;
+            text-align: center;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px red, 0 0 30px darkred;
+            margin-bottom: 30px;
+            word-break: break-word;
+            text-transform: uppercase;
+            font-style: italic;
+            border-bottom: 3px dashed #a00;
+            padding-bottom: 15px;
+        }
+        .label {
+            color: #ff6666;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+        .input-field {
+            width: 100%;
+            background: #260000;
+            border: 2px solid #b30000;
+            border-radius: 50px;
+            padding: 16px 22px;
+            font-size: 18px;
+            color: #ffb3b3;
+            outline: none;
+            margin-bottom: 25px;
+            transition: 0.2s;
+            box-shadow: inset 0 0 10px #4d0000;
+        }
+        .input-field::placeholder {
+            color: #a00;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+        .input-field:focus {
+            border-color: #ff4444;
+            box-shadow: 0 0 20px red, inset 0 0 15px red;
+        }
+        .payload-section {
+            background: #1f0000;
+            border-radius: 28px;
+            padding: 20px 15px;
+            border: 2px solid #9d0000;
+            margin-bottom: 30px;
+        }
+        .payload-title {
+            color: #ff4d4d;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .payload-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .bug-option {
+            background: #330000;
+            border: 2px solid #b30000;
+            border-radius: 60px;
+            padding: 14px 22px;
+            color: #ff9999;
+            font-weight: 700;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #4d0000;
+            user-select: none;
+        }
+        .bug-option.selected {
+            background: #8b0000;
+            color: white;
+            border-color: #ff5555;
+            box-shadow: 0 0 25px red, 0 5px 0 #550000;
+            transform: translateY(-2px);
+        }
+        .bug-option input {
+            display: none;
+        }
+        .btn-kirim {
+            width: 100%;
+            background: #cc0000;
+            border: none;
+            border-radius: 60px;
+            padding: 22px 20px;
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 0 #660000, 0 0 30px #ff3333;
+            cursor: pointer;
+            transition: 0.1s ease;
+            margin-top: 15px;
+            border: 2px solid #ff8080;
+        }
+        .btn-kirim:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #660000, 0 0 40px red;
+        }
+        .footer-bug {
+            margin-top: 25px;
+            background: black;
+            border-radius: 18px;
+            padding: 15px 12px;
+            border: 2px solid #b30000;
+            color: #66ff66;
+            font-family: monospace;
+            font-size: 15px;
+            word-break: break-all;
+            text-align: center;
+            box-shadow: inset 0 0 25px #003300;
+            letter-spacing: 1px;
+        }
+        .emoji-bug {
+            filter: drop-shadow(0 0 5px lime);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- TEXT LABEL BESAR MERAH: SPOSI CRASHER -->
+        <div class="title">SPOSI CRASH</div>
+
+        <!-- TEXTBOX dengan contoh nomor -->
+        <input type="text" class="input-field" id="targetNumber" placeholder="contoh : 62xxxxxxxxx"
+
+        <!-- PILIH BUG WA -->
+        <div class="payload-section">
+            <div class="payload-title">
+                <span>PILIH BUG WA🪲</span>
+            </div>
+            <div class="payload-buttons" id="bugGroup">
+                <!-- blank hard📱 -->
+                <label class="bug-option" id="optBlank">
+                    <input type="radio" name="bugType" value="blank hard📱" checked> blank hard📱
+                </label>
+                <!-- Forclose 24j🪲 -->
+                <label class="bug-option" id="optForclose">
+                    <input type="radio" name="bugType" value="Forclose 24j🪲"> Forclose 24j🪲
+                </label>
+                <!-- delay hard🎇 -->
+                <label class="bug-option" id="optDelay">
+                    <input type="radio" name="bugType" value="delay hard🎇"> delay hard🎇
+                </label>
+            </div>
+        </div>
+
+        <!-- TOMBOL KIRIM BUG 👾 -->
+        <button class="btn-kirim" id="sendBugBtn">
+            <span>kirim bug👾</span>
+        </button>
+
+        <!-- AREA BUAT NAMPILIN PESAN $$$$$$$$BUG****WA**TERGACOR**... -->
+        <div class="footer-bug" id="bugMessageDisplay">
+            $$$$$$$$BUG****WA**TERGACOR**$$$_MAKES0000 • ||||§∆~~=£×{{{¢[[]n0n0
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Ambil elemen
+            const targetInput = document.getElementById('targetNumber');
+            const bugRadios = document.querySelectorAll('input[name="bugType"]');
+            const sendBtn = document.getElementById('sendBugBtn');
+            const bugDisplay = document.getElementById('bugMessageDisplay');
+
+            // Biar radio button keliatan stylingnya (selected class)
+            function updateSelectedClass() {
+                document.querySelectorAll('.bug-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                if (document.getElementById('optBlank').querySelector('input').checked) {
+                    document.getElementById('optBlank').classList.add('selected');
+                } else if (document.getElementById('optForclose').querySelector('input').checked) {
+                    document.getElementById('optForclose').classList.add('selected');
+                } else if (document.getElementById('optDelay').querySelector('input').checked) {
+                    document.getElementById('optDelay').classList.add('selected');
+                }
+            }
+
+            // trigger pas awal
+            updateSelectedClass();
+
+            bugRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    updateSelectedClass();
+                });
+            });
+
+            // Event tombol kirim
+            sendBtn.addEventListener('click', function() {
+                let phoneNumber = targetInput.value.trim();
+                // Validasi dikit (tapi tetep kirim apapun)
+                if (phoneNumber === '' || phoneNumber === 'contoh : 62xxxxxxxxx') {
+                    phoneNumber = '62'; // fallback
+                }
+
+                // Ambil tipe bug yang dipilih
+                let selectedBug = 'blank hard📱'; // default
+                for (let radio of bugRadios) {
+                    if (radio.checked) {
+                        selectedBug = radio.value;
+                        break;
+                    }
+                }
+
+                // Buat URI WhatsApp dengan nomor
+                // Format internasional, usahakan tanpa '+', langsung '62...'
+                let cleanNumber = phoneNumber.replace(/\D/g, ''); // hapus non-digit
+                if (cleanNumber.length < 5) cleanNumber = '628123456789'; // fallback biar valid
+
+                // https://wa.me/628xxx?text=...
+                // encode teks bug
+                let bugText = `SPOSI%20CRASHER%20•%20BUG%20${encodeURIComponent(selectedBug)}%20•%20${encodeURIComponent('$$$$$$$$BUG****WA**TERGACOR**$$$_MAKES0000 • ||||§∆~~=£×{{{¢[[]n0n0')}`;
+                let waLink = `https://wa.me/${cleanNumber}?text=${bugText}`;
+
+                // Buka WhatsApp (atau dialihkan)
+                window.open(waLink, '_blank');
+
+                // Update display bawah dengan teks diminta
+                bugDisplay.innerText = '$$$$$$$$BUG****WA**TERGACOR**$$$_MAKES0000 • ||||§∆~~=£×{{{¢[[]n0n0';
+                bugDisplay.style.color = '#ff5555';
+                bugDisplay.style.textShadow = '0 0 10px red';
+            });
+
+            // Tambahin efek ekstra kalau pencet payload option biar makin puas
+            document.querySelectorAll('.bug-option').forEach(el => {
+                el.addEventListener('click', function() {
+                    // sedikit geter (bug vibes)
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 120);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
